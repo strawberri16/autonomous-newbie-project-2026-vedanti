@@ -113,5 +113,39 @@ scenarios = [
             "right_clear": True,
             "sensor_valid": True
         }
+    },
+    {
+        "name": "EDGE CASE: Fast Vehicle + Close Obstacle",
+        "inputs": {
+            "obstacle_distance_m": 0.8,
+            "lane_offset_m": 0.0,
+            "heading_error_deg": 0.0,
+            "speed_mps": 4.0,
+            "e_stop": False,
+            "left_clear": True,
+            "right_clear": True,
+            "sensor_valid": True
+        }
+        # Vehicle is going fast AND obstacle is 0.8m ahead.
+        # Original bug: speed branch was elif before obstacle branch
+    },
+    {
+        "name": "EDGE CASE: Heading Conflicts with Only Safe Side",
+        "inputs": {
+            "obstacle_distance_m": 1.7,
+            "lane_offset_m": 0.0,
+            "heading_error_deg": 10.0,
+            "speed_mps": 2.0,
+            "e_stop": False,
+            "left_clear": False,
+            "right_clear": True,
+            "sensor_valid": True
+        }
+        # Vehicle is pointing right (heading=10) so it wants to go LEFT.
+        # But obstacle is ahead and only RIGHT is clear.
+        # The available safe side must win over the preferred direction.
+        # Expected: RIGHT, SLOW
     }
+
 ]
+ 
